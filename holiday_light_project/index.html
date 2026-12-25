@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeeec">
+  <meta name="description" content="Holiday Lighting Campaign: 35 Jobs Booked in 7 Days. A campaign operations case study by Sakib Hasan.">
+  <title>Holiday Lighting Campaign: 35 Jobs Booked in 7 Days</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #eeeeec;
+      --ink: #171717;
+      --muted: #626262;
+      --card: #d4d4d2;
+      --card-light: #f5f5f3;
+      --card-dark: #666665;
+      --rule: rgba(20, 20, 20, .16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(100% - 48px, 1180px);
+      margin: 38px auto;
+      padding: 9px;
+      border: 8px solid #111;
+      border-radius: 28px;
+      background: #111;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.18fr .83fr .83fr .83fr;
+      grid-template-rows: 190px 125px minmax(340px, auto) minmax(230px, auto) minmax(190px, auto);
+      gap: 4px;
+    }
+    .card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      padding: 20px;
+      border-radius: 15px;
+      background: var(--card);
+    }
+    .card[data-box]::after {
+      content: attr(data-box);
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      display: grid;
+      place-items: center;
+      width: 23px;
+      height: 23px;
+      border: 1px solid rgba(20, 20, 20, .2);
+      border-radius: 50%;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .55);
+      font-size: .64rem;
+      font-weight: 650;
+      line-height: 1;
+      z-index: 2;
+    }
+    .intro[data-box]::after { left: 50%; right: auto; transform: translateX(-50%); }
+    .label {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+    h1, h2, p { margin-top: 0; }
+    h1 {
+      max-width: 570px;
+      margin-bottom: 16px;
+      font-size: clamp(1.65rem, 3.6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+    h2 {
+      margin-bottom: 9px;
+      font-size: 1.03rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -.02em;
+    }
+    p { margin-bottom: 0; }
+    .intro {
+      grid-column: 1 / 3;
+      grid-row: 1 / 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+    .brandline { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .monogram { font-size: 1.1rem; font-weight: 700; letter-spacing: -.08em; }
+    .time { color: var(--muted); text-align: right; font-size: .7rem; }
+    .time strong { display: block; color: var(--ink); font-size: .95rem; font-weight: 550; }
+    .intro-copy { max-width: 570px; }
+    .intro-copy .subline { color: #343434; font-size: .87rem; }
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      margin: 17px 0 0;
+      padding-top: 13px;
+      border-top: 1px solid var(--rule);
+    }
+    .facts div { min-width: 0; }
+    .facts dt { color: var(--muted); font-size: .65rem; }
+    .facts dd { margin: 2px 0 0; font-size: .75rem; line-height: 1.35; }
+    .what-card { grid-column: 4; grid-row: 1 / 3; background: var(--card-light); }
+    .what-card ol { display: grid; gap: 8px; margin: 12px 0 0; padding-left: 19px; font-size: .78rem; line-height: 1.45; }
+    .what-card li::marker { color: var(--muted); }
+    .round-link {
+      display: inline-grid;
+      place-items: center;
+      width: 29px;
+      height: 29px;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .round-link:hover { background: rgba(255,255,255,.45); }
+    .blank-card { padding: 0; }
+    .empty-slot { padding: 0; border-radius: 0; background: transparent; }
+    .empty-pair {
+      grid-column: 1 / 4;
+      grid-row: 3 / 5;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: subgrid;
+      gap: 4px;
+      min-width: 0;
+    }
+    .split-pair { grid-column: 1; grid-row: 1 / 3; display: grid; grid-template-rows: 1fr 1fr; gap: 4px; min-width: 0; min-height: 0; }
+    .split-empty-one, .split-empty-two { min-height: 0; margin: 0; padding: 0; background: var(--card-light); }
+    .proof-image-link { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; background: #f5f5f3; }
+    .proof-image-link img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .proof-image-link span { position: absolute; right: 10px; bottom: 10px; padding: 5px 9px; border-radius: 999px; color: #171717; background: rgba(255,255,255,.9); font-size: .68rem; }
+    .large-empty-two { grid-column: 2; grid-row: 1; justify-self: stretch; align-self: stretch; min-width: 0; min-height: 0; margin: 0; padding: 0; }
+    .large-empty-two img { display: block; width: 100%; height: 100%; object-fit: contain; background: #f5f5f3; transform: scale(1.1); }
+    .new-empty-card { grid-column: 4; grid-row: 4 / 6; min-width: 0; min-height: 0; margin: 0; padding: 0; background: var(--card-light); }
+    .challenge-card { grid-column: 3; grid-row: 1 / 3; padding: 19px; background: var(--card-light); display: flex; flex-direction: column; justify-content: flex-start; }
+    .challenge-card h2 { max-width: 240px; margin-bottom: 10px; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+    .challenge-card p:not(.label) { max-width: 245px; color: #454545; font-size: .84rem; }
+    .work-card { grid-column: 1; grid-row: 3; background: var(--card-light); }
+    .card-link { position: absolute; right: 15px; bottom: 14px; }
+    .result-card { grid-column: 2; grid-row: 3; }
+    .big-stat { margin: 7px 0 5px; font-size: clamp(2.1rem, 4vw, 3.3rem); font-weight: 600; line-height: 1; letter-spacing: -.06em; }
+    .result-card .detail { max-width: 185px; color: #444; font-size: .76rem; }
+    .crm-card { grid-column: 1 / 3; grid-row: 4; padding: 0; background: #bbb; }
+    .crm-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .image-caption { position: absolute; right: 9px; bottom: 9px; padding: 6px 10px; border-radius: 999px; background: rgba(245,245,243,.92); font-size: .68rem; }
+    .proof-wide { padding: 0; background: #bdbdbb; }
+    .review-card { grid-column: 4; grid-row: 3; padding: 0; display: flex; flex-direction: column; background: var(--card-light); }
+    .review-card .profile-photo { display: block; width: 100%; height: 58%; min-height: 0; object-fit: cover; object-position: center 18%; }
+    .outcome-copy { padding: 13px 16px 15px; }
+    .outcome-copy .label { margin-bottom: 4px; }
+    .outcome-copy h2 { margin-bottom: 3px; font-size: 1.1rem; }
+    .outcome-copy p { font-size: .78rem; line-height: 1.4; }
+    .outcome-copy strong { font-size: 1rem; }
+    .contact-card { grid-column: 2; grid-row: 2; justify-self: stretch; align-self: stretch; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; justify-content: center; background: var(--card); }
+    .contact-card p { max-width: none; font-size: .76rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; font-size: .69rem; }
+    .contact-links a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .contact-card .card-link { display: none; }
+    @media (min-width: 1000px) {
+      .grid { grid-template-rows: 205px 130px minmax(340px, auto) minmax(230px, auto) minmax(190px, auto); }
+    }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 24px, 620px); margin: 18px auto; padding: 6px; border-width: 6px; border-radius: 22px; }
+      .grid { grid-template-columns: 1fr 1fr; grid-template-rows: 275px minmax(250px, auto) auto auto auto auto auto; }
+      .card { padding: 16px; }
+      .intro { grid-column: 1 / 3; grid-row: 1; padding: 20px; }
+      .what-card { grid-column: 1 / 3; grid-row: 3; min-height: 220px; }
+      .challenge-card { grid-column: 1; grid-row: 2; }
+      .tools-card { display: none; }
+      .empty-pair { grid-column: 1 / 3; grid-row: 4 / 6; grid-template-columns: 1fr 1fr; min-height: 370px; }
+      .review-card { grid-column: 1 / 3; grid-row: 7; min-height: 320px; }
+      .contact-card { grid-column: 2; grid-row: 2; width: 100%; height: auto; min-height: 220px; }
+      .new-empty-card { grid-column: 2; grid-row: 9; min-height: 180px; }
+    }
+    @media (max-width: 430px) {
+      .shell { width: calc(100% - 16px); margin: 8px auto; border-width: 5px; padding: 4px; border-radius: 18px; }
+      .grid { gap: 3px; grid-template-rows: 320px minmax(260px, auto) auto auto auto auto; }
+      .card { border-radius: 12px; padding: 13px; }
+      .intro { padding: 17px; }
+      .facts { gap: 8px; }
+      .what-card { padding: 13px; }
+      .what-card ol { gap: 5px; margin-top: 6px; font-size: .7rem; line-height: 1.35; }
+      .challenge-card { padding: 13px; }
+      .challenge-card h2 { font-size: 1.05rem; }
+      .challenge-card p:not(.label) { font-size: .76rem; line-height: 1.4; }
+      .review-card .profile-photo { height: 62%; }
+      .contact-links { font-size: .64rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="grid">
+      <section class="card intro" data-box="1">
+        <div class="brandline">
+          <span class="monogram" aria-label="Sakib Hasan">SH</span>
+          <div class="time">CASE STUDY<strong>2026 · 7 DAYS</strong></div>
+        </div>
+        <div class="intro-copy">
+          <h1>Holiday Lighting Campaign: 35 Jobs Booked in 7 Days</h1>
+          <p class="subline">Campaign operations, customer follow-up &amp; vendor coordination.</p>
+          <dl class="facts">
+            <div><dt>Client</dt><dd>US home services &amp; Christmas lighting company</dd></div>
+            <div><dt>Role</dt><dd>Operations VA &amp; Campaign Coordinator ·</dd></div>
+            <div><dt>Tools</dt><dd>Airtable, GoHighLevel, Jobber, AI agent ·</dd></div>
+            <div><dt>Timeline</dt><dd>7 days (2026 holiday season)</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="card what-card" data-box="3">
+        <p class="label">What I did</p>
+        <ol>
+          <li>Merged 4 CSV files into one Airtable CRM.</li>
+          <li>Ran SMS campaigns and follow-ups in GoHighLevel.</li>
+          <li>Booked confirmed jobs into Jobber and the client's GHL-based CRM.</li>
+          <li>Built an AI agent to tag SMS and call history.</li>
+          <li>Coordinated vendors and replaced suppliers that fell through.</li>
+        </ol>
+      </section>
+
+      <section class="card challenge-card" data-box="2">
+        <p class="label">The challenge</p>
+        <h2>1,000 customers. Four lists. No single source.</h2>
+        <p>The holiday campaign needed to launch quickly while lighting vendors were still being lined up.</p>
+      </section>
+
+      <div class="empty-pair" aria-label="Project proof cards">
+        <div class="split-pair" aria-label="Boxes 11 and 12">
+          <figure class="card blank-card split-empty-one" data-box="11">
+            <a class="proof-image-link" href="assets/pdf-image-002.png" target="_blank" rel="noopener" aria-label="Open the full-size Airtable output image">
+              <img src="assets/pdf-image-002.png" alt="Airtable SMS campaign output showing customer groups and 994 tracked records" loading="lazy">
+              <span>View full image ↗</span>
+            </a>
+          </figure>
+          <figure class="card blank-card split-empty-two" data-box="12">
+            <a class="proof-image-link" href="assets/pdf-image-003.png" target="_blank" rel="noopener" aria-label="Open the full-size n8n agent image">
+              <img src="assets/pdf-image-003.png" alt="n8n SMS and call tracking agent workflow" loading="lazy">
+              <span>View full image ↗</span>
+            </a>
+          </figure>
+        </div>
+        <figure class="card blank-card large-empty-two" data-box="13">
+          <a class="proof-image-link" href="assets/pdf-image-004.png" target="_blank" rel="noopener" aria-label="Open the full-size client review image">
+            <img src="assets/pdf-image-004.png" alt="Client review image with five-star feedback for Sakib Hasan" loading="lazy">
+            <span>View full image ↗</span>
+          </a>
+        </figure>
+        <section class="card contact-card" id="contact" data-box="10">
+          <h2>Need campaign support?</h2>
+          <p>Need someone to run your campaign, CRM and follow-ups end to end? Reach me directly:</p>
+          <div class="contact-links">
+            <a href="mailto:contact@sakib-hasan.com">Email: contact@sakib-hasan.com</a>
+            <a href="https://wa.me/8801601067314">WhatsApp: +880 1601-067314</a>
+            <a href="https://www.upwork.com/freelancers/~0191054627d5ddfcbc?mp_source=share">Upwork: Hire me on Upwork</a>
+          </div>
+          <a class="round-link card-link" href="mailto:contact@sakib-hasan.com" aria-label="Contact Sakib Hasan">↗</a>
+        </section>
+      </div>
+
+      <section class="card review-card" id="review" data-box="6" aria-label="The Outcome">
+        <img class="profile-photo" src="assets/pdf-image-001.png" alt="Sakib Hasan profile portrait" loading="lazy">
+        <div class="outcome-copy">
+          <p class="label">The Outcome</p>
+          <h2>35 jobs booked</h2>
+          <p>in 7 days · <strong>$40,000+</strong> turnover</p>
+        </div>
+      </section>
+
+      <div class="card new-empty-card" data-box="15" aria-hidden="true"></div>
+
+    </div>
+  </main>
+</body>
+</html>
