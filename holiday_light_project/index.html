@@ -197,6 +197,25 @@
       .review-card .profile-photo { height: 62%; }
       .contact-links { font-size: .64rem; }
     }
+    /* Mobile fix: one column. Laptop layout is not affected. */
+    @media (max-width: 900px) {
+      .shell { width: calc(100% - 16px); max-width: 620px; }
+      .grid, .empty-pair, .split-pair { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+      .intro, .what-card, .challenge-card, .contact-card, .new-empty-card { width: 100%; height: auto; min-height: 0; }
+      .challenge-card { order: 1; }
+      .what-card { order: 2; }
+      .empty-pair { order: 3; }
+      .review-card { order: 4; min-height: 0; }
+      .new-empty-card { order: 5; }
+      .what-card ol { font-size: .82rem; line-height: 1.45; }
+      .challenge-card h2, .challenge-card p:not(.label), .new-empty-card p { max-width: none; }
+      .contact-links { font-size: .75rem; overflow-wrap: anywhere; }
+      .split-empty-one, .split-empty-two, .large-empty-two { flex: none; width: 100%; aspect-ratio: 3 / 2; }
+      .large-empty-two { aspect-ratio: 9 / 7; }
+      .proof-image-link { position: absolute; inset: 0; }
+      .split-empty-two .proof-image-link img { transform: translateX(-4.6%) scale(1.12); }
+      .review-card .profile-photo { height: auto; aspect-ratio: 13 / 10; }
+    }
   </style>
 </head>
 <body>
